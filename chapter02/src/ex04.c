@@ -97,7 +97,7 @@ int main(void)
 	
 	printf("# k*w0 Amplitude Phase\n");
 	for (int k = -N; k <= N; k++) {
-		c64 xk = (k == 0) ? X0() : Xk(k);
+	        c64 xk = (k == 0) ? X0() : Xk(k);
 		f64 Ak = 2*c_module(xk);
 		f64 phik = (xk.r < 0) ? -M_PI : 0.0;
 		printf("%lf %lf %lf %lf+j%lf\n", w0*k, Ak, phik, xk.r, xk.i);

@@ -16,5 +16,5 @@ GP=gnuplot
 	$(GP) -e "infile='./build/ex04.dat'" $<
 
 clean:
-	@rm -rf build
+	@rm -rf build/*
 	@rm -rf *.png

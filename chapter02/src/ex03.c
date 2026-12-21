@@ -76,9 +76,9 @@ int main(void)
 	printf("# k*w0 Amplitude Phase\n");
 	f64 Xk, Pk;
 	for (int k=-N; k <= N; k++) {
-		Xk = (k == 0) ? 2*a0() : 2*ak(k);
+	        Xk = (k == 0) ? a0()/2 : ak(k)/2;
 		Pk = (Xk < 0) ? -M_PI : 0;
-		printf("%lf %lf %lf\n", k*w0, fabs(Xk), Pk);
+		printf("%lf %lf %lf\n", k*w0, 2*fabs(Xk), Pk);
 	}
 
 	return 0;
