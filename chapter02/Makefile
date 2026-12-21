@@ -15,6 +15,14 @@ GP=gnuplot
 ./build/ex04.png: ./plt/ex04.gp
 	$(GP) -e "infile='./build/ex04.dat'" $<
 
+./build/ex05.out: ./src/ex05.c
+	$(CC) $< -o $@
+./build/ex05.dat: ./build/ex05.out
+	./$< >> $@
+./build/ex05.png: ./plt/ex05.gp
+	$(GP) -e "infile='./build/ex05.dat'" $<
+
+
 clean:
 	@rm -rf build/*
 	@rm -rf *.png
