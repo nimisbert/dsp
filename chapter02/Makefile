@@ -1,53 +1,51 @@
 CC=gcc
 GP=gnuplot
+CFLAGS=-std=c99 
+LDLIBS=-lm
 
-CFLAGS=-std=c99 -lm
+# Chapter 2 examples
+ex01: ./build/examples/ex01.out ./build/examples/ex01.dat
+plot_ex01: DATA = ./build/examples/ex01.dat
+plot_ex01: ex01 fs.png
 
-./build/ex03.out: ./src/ex03.c
-	$(CC) $< -o $@
-./build/ex03.dat: ./build/ex03.out
-	./$< >> $@
-./build/ex03.png: ./plt/ex03.gp
-	$(GP) -e "infile='./build/ex03.dat'" $<
+ex02: ./build/examples/ex02.out ./build/examples/ex02.dat
+plot_ex02: DATA = ./build/examples/ex02.dat
+plot_ex02: ex02 fs.png
 
-./build/ex04.out: ./src/ex04.c
-	$(CC) $< -o $@
-./build/ex04.dat: ./build/ex04.out
-	./$< >> $@
-./build/ex04.png: ./plt/ex04.gp
-	$(GP) -e "infile='./build/ex04.dat'" $<
+ex03: ./build/examples/ex03.out ./build/examples/ex03.dat
+plot_ex03: DATA = ./build/examples/ex03.dat
+plot_ex03: ex03 fs.png
 
-./build/ex05.out: ./src/ex05.c
-	$(CC) $< -o $@
-./build/ex05.dat: ./build/ex05.out
-	./$< >> $@
-./build/ex05.png: ./plt/ex05.gp
-	$(GP) -e "infile='./build/ex05.dat'" $<
+# Chapter 2 problems
+pb03: ./build/problems/pb03.out ./build/problems/pb03.dat
+plot_pb03: DATA = ./build/problems/pb03.dat
+plot_pb03: pb03 fs.png
 
-./build/test.out: ./src/test.c
-	$(CC) $< -o $@
-
-./build/ex01.out: ./src/exemples/ex01.c
-	$(CC) $(CFLAGS) -I./src/fourier_series.h $< -o $@
-./build/ex01.dat: ./build/ex01.out
-	./$< >> $@
-./build/ex01.png: ./plt/fs.gp
-	$(GP) -e "infile='./build/ex02.dat'" $<
-
-./build/ex02.out: ./src/exemples/ex02.c
-	$(CC) $(CFLAGS) -I./src/fourier_series.h $< -o $@
-./build/ex02.dat: ./build/ex02.out
-	./$< >> $@
-./build/ex02.png: ./plt/fs.gp
-	$(GP) -e "infile='./build/ex02.dat'" $<
+# Generic rules
+./build/examples/%.out: ./src/examples/%.c ./build/examples
+	$(CC) $(CFLAGS) -I./src/ $< -o $@ $(LDLIBS)
 	
+./build/problems/%.out: ./src/problems/%.c ./build/problems
+	$(CC) $(CFLAGS) -I./src/ $< -o $@ $(LDLIBS)
 
-./build/ex03.out: ./src/exemples/ex03.c
-	$(CC) $(CFLAGS) -I./src/fourier_series.h $< -o $@
-./build/ex03.dat: ./build/ex03.out
+./build/examples/%.dat: ./build/examples/%.out
 	./$< >> $@
-./build/ex03.png: ./plt/fs.gp
-	$(GP) -e "infile='./build/ex03.dat'" $<
+
+./build/problems/%.dat: ./build/problems/%.out
+	./$< >> $@
+
+# Plot commands
+fs.png: ./plt/fs.gp
+	$(GP) -e "infile='$(DATA)'" $<
+
+# Phony rules
+.PHONY: clean ./build/examples ./build/problems
+
+./build/examples:
+	@mkdir -p ./build/examples
+
+./build/problems:
+	@mkdir -p ./build/problems
 
 clean:
 	@rm -rf build/*
