@@ -1,4 +1,4 @@
-// Exemple 2.2.
+// Example 2.2.
 #include <math.h>
 #include <stdio.h>
 
